@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Buhibaka</string>
+    <string name="title_activity_main">Buhibaka</string>
+    <string name="package_name">com.buhibaka.app</string>
+    <string name="custom_url_scheme">com.buhibaka.app</string>
+</resources>

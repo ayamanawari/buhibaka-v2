@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7f1" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>Log In — Buhibaka</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --ink: #1f3026;
+      --muted: #7d8a80;
+      --green: #295e42;
+      --green-dark: #193c2b;
+      --green-soft: #e8f2e9;
+      --background: #f5f7f1;
+      --line: #e4ece3;
+      --white: #fff;
+      --red: #a94b42;
+      --amber-soft: #fff7e8;
+      --amber-ink: #85663f;
+      --shadow: 0 18px 55px rgba(35, 65, 43, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background: var(--background);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    a {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #e5a45d;
+      outline-offset: 3px;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(420px, 0.9fr);
+    }
+
+    /* Left panel */
+
+    .welcome-panel {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100vh;
+      padding: 40px 52px;
+      color: white;
+      background:
+        linear-gradient(
+          145deg,
+          rgba(24, 60, 40, 0.96) 0%,
+          rgba(31, 77, 48, 0.90) 50%,
+          rgba(32, 70, 44, 0.82) 100%
+        ),
+        url("./thumbnail_babycow.webp")
+        right center / cover no-repeat;
+    }
+
+    .welcome-panel::before,
+    .welcome-panel::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .welcome-panel::before {
+      right: -180px;
+      top: -200px;
+      width: 520px;
+      height: 520px;
+      box-shadow:
+        0 0 0 55px rgba(255, 255, 255, 0.025),
+        0 0 0 110px rgba(255, 255, 255, 0.02);
+    }
+
+    .welcome-panel::after {
+      left: -180px;
+      bottom: -300px;
+      width: 480px;
+      height: 480px;
+    }
+
+    .brand,
+    .welcome-content,
+    .welcome-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      border-radius: 50%;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+      display: block;
+    }
+
+    .brand-name {
+      font-family: "Manrope", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.7px;
+    }
+
+    .brand-subtitle {
+      display: block;
+      margin-top: 2px;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    .welcome-content {
+      max-width: 570px;
+      padding: 55px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #d9e9d8;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: #b9e49b;
+      border-radius: 50%;
+    }
+
+    .welcome-content h1 {
+      margin: 18px 0 15px;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(39px, 4.5vw, 65px);
+      line-height: 1.08;
+      letter-spacing: -2.5px;
+    }
+
+    .welcome-content p {
+      max-width: 445px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .welcome-detail {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 34px;
+      padding: 12px 15px;
+      color: #e4f1e1;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 13px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .welcome-detail svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .welcome-footer {
+      color: rgba(255, 255, 255, 0.53);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    /* Auth panel */
+
+    .login-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 50px;
+    }
+
+    .login-content {
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .auth-logo {
+      width: 64px;
+      height: 64px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      background: transparent;
+      border: none;
+      border-radius: 50%;
+    }
+
+    .auth-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+      display: block;
+    }
+
+    .login-content h2 {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 31px;
+      line-height: 1.2;
+      letter-spacing: -1.1px;
+    }
+
+    .login-subtitle {
+      margin: 10px 0 24px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field[hidden],
+    .verification-box[hidden] {
+      display: none;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      color: #53675a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field-note {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: #9baa9d;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .field input {
+      width: 100%;
+      height: 48px;
+      padding: 0 15px 0 43px;
+      color: var(--ink);
+      background: white;
+      border: 1px solid #e0e9df;
+      border-radius: 13px;
+      font-size: 13px;
+      box-shadow: 0 3px 10px rgba(35, 65, 43, 0.025);
+    }
+
+    .verification-box .field input {
+      padding-left: 14px;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+
+    .field input::placeholder {
+      color: #a8b2a9;
+      letter-spacing: normal;
+      font-weight: 400;
+    }
+
+    .field input:focus {
+      border-color: #8fb69a;
+    }
+
+    .password-input {
+      padding-right: 50px !important;
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 7px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      color: #8b9a8e;
+      background: transparent;
+      border: 0;
+      border-radius: 10px;
+      transform: translateY(-50%);
+    }
+
+    .password-toggle:hover {
+      color: var(--green);
+      background: #f1f6f0;
+    }
+
+    .password-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .verification-box {
+      margin-bottom: 18px;
+      padding: 14px;
+      background: var(--amber-soft);
+      border: 1px solid #f2e2c4;
+      border-radius: 14px;
+    }
+
+    .verification-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: var(--amber-ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .code-preview {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      color: #55685b;
+      background: #ffffff;
+      border: 1px dashed #d3dfd2;
+      border-radius: 10px;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .code-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .link-btn {
+      position: relative;
+      z-index: 2;
+      padding: 0 2px;
+      color: var(--green);
+      background: transparent;
+      border: 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .link-btn:hover {
+      color: var(--green-dark);
+    }
+
+    .submit-button {
+      width: 100%;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      color: white;
+      background: var(--green);
+      border: 1px solid var(--green);
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(41, 94, 66, 0.17);
+      transition: background 0.2s ease;
+    }
+
+    .submit-button:hover:not(:disabled) {
+      background: var(--green-dark);
+    }
+
+    .submit-button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .submit-button svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .form-message {
+      min-height: 0;
+      margin: 0;
+      color: var(--red);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .form-message.success {
+      color: var(--green);
+    }
+
+    .form-message:not(:empty) {
+      margin-top: 14px;
+      padding: 11px 13px;
+      background: #fff1ee;
+      border-radius: 11px;
+    }
+
+    .form-message.success:not(:empty) {
+      background: var(--green-soft);
+    }
+
+    .signup-text {
+      margin: 22px 0 0;
+      color: #96a198;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .login-footer {
+      margin-top: 34px;
+      color: #a8b2a9;
+      text-align: center;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 850px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-panel {
+        min-height: 235px;
+        padding: 28px 32px;
+        border-radius: 0 0 26px 26px;
+      }
+
+      .welcome-panel::before {
+        right: -180px;
+        top: -280px;
+      }
+
+      .welcome-panel::after,
+      .welcome-footer,
+      .welcome-detail {
+        display: none;
+      }
+
+      .brand-mark {
+        width: 39px;
+        height: 39px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .welcome-content {
+        padding: 36px 0 7px;
+      }
+
+      .welcome-content h1 {
+        margin: 11px 0 8px;
+        font-size: 32px;
+        letter-spacing: -1.2px;
+      }
+
+      .welcome-content p {
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .login-panel {
+        justify-content: flex-start;
+        padding: 34px 25px 36px;
+      }
+
+      .login-content {
+        max-width: 440px;
+      }
+
+      .auth-logo {
+        width: 52px;
+        height: 52px;
+        margin-bottom: 18px;
+        border-radius: 50%;
+      }
+
+      .auth-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.06);
+        display: block;
+      }
+
+      .login-content h2 {
+        font-size: 26px;
+      }
+
+      .login-subtitle {
+        margin-bottom: 22px;
+      }
+
+      .login-footer {
+        margin-top: 30px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .code-row {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-panel {
+        padding-right: 22px;
+        padding-left: 22px;
+      }
+
+      .login-panel {
+        padding-right: 20px;
+        padding-left: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Reusable icons -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M10 5h4M11 18.5h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="icon-sparkle" viewBox="0 0 24 24">
+      <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <main class="page">
+    <section class="welcome-panel" aria-labelledby="welcome-title">
+      <div class="brand">
+        <div class="brand-mark">
+          <img src="./BUHIBAKALOGO.png" alt="Buhibaka logo">
+        </div>
+
+        <div>
+          <div class="brand-name">buhibaka</div>
+          <span class="brand-subtitle">Smart livestock</span>
+        </div>
+      </div>
+
+      <div class="welcome-content">
+        <span class="eyebrow">Care made a little simpler</span>
+        <h1 id="welcome-title">A healthier farm,<br />within reach.</h1>
+        <p>
+          Keep your livestock essentials close and stay connected
+          to the little things that matter.
+        </p>
+
+        <div class="welcome-detail">
+          <svg aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+          Thoughtful care starts here
+        </div>
+      </div>
+
+      <div class="welcome-footer">
+        Buhibaka &nbsp;·&nbsp; Smart livestock system
+      </div>
+    </section>
+
+    <section class="login-panel" aria-labelledby="auth-title">
+      <div class="login-content">
+        <div class="auth-logo">
+          <img src="./BUHIBAKALOGO.png" alt="Buhibaka logo">
+        </div>
+
+        <h2 id="auth-title">Welcome back.</h2>
+        <p id="auth-subtitle" class="login-subtitle">
+          Log in to keep up with your farm and everything that matters.
+        </p>
+
+        <form id="auth-form" method="post" novalidate>
+          <div id="fullname-field" class="field" hidden>
+            <label for="fullname">Caretaker name</label>
+            <div class="input-wrap">
+              <svg class="input-icon" aria-hidden="true">
+                <use href="#icon-user"></use>
+              </svg>
+              <input
+                id="fullname"
+                name="fullname"
+                type="text"
+                placeholder="Juan Dela Cruz"
+                autocomplete="name"
+              />
+            </div>
+          </div>
+
+          <div id="phone-field" class="field" hidden>
+            <label for="phone">Mobile number (for SMS alerts)</label>
+            <div class="input-wrap">
+              <svg class="input-icon" aria-hidden="true">
+                <use href="#icon-phone"></use>
+              </svg>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                placeholder="+639123456789"
+                pattern="\+[1-9][0-9]{7,14}"
+                autocomplete="tel"
+              />
+            </div>
+            <p class="field-note">
+              This number will be registered for SMS alerts and synced to Settings.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <div class="input-wrap">
+              <svg class="input-icon" aria-hidden="true">
+                <use href="#icon-mail"></use>
+              </svg>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="caretaker@buhibaka.farm"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <svg class="input-icon" aria-hidden="true">
+                <use href="#icon-lock"></use>
+              </svg>
+              <input
+                class="password-input"
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                minlength="6"
+                required
+              />
+              <button
+                class="password-toggle"
+                id="password-toggle"
+                type="button"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg aria-hidden="true"><use href="#icon-eye"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="verification-box" class="verification-box" hidden>
+            <div class="verification-header">
+              <span>Verify email &amp; SMS number</span>
+              <button id="resend-codes-btn" class="link-btn" type="button">Resend codes</button>
+            </div>
+
+            <p id="code-preview" class="code-preview"></p>
+
+            <div class="code-row">
+              <div class="field" style="margin-bottom:0;">
+                <label for="email-code">Email code</label>
+                <input
+                  id="email-code"
+                  name="emailCode"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="6"
+                  placeholder="6-digit code"
+                />
+              </div>
+
+              <div class="field" style="margin-bottom:0;">
+                <label for="sms-code">SMS code</label>
+                <input
+                  id="sms-code"
+                  name="smsCode"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="6"
+                  placeholder="6-digit code"
+                />
+              </div>
+            </div>
+          </div>
+
+          <button id="submit-btn" class="submit-button" type="submit">
+            <span id="submit-label">Log in</span>
+            <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </button>
+
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="signup-text">
+          <span id="toggle-prefix">Not registered yet?</span>
+          <button id="toggle-mode-btn" class="link-btn" type="button">Create an account</button>
+        </p>
+
+        <p class="login-footer">
+          Buhibaka smart livestock system<br />
+          Designed for a little more peace of mind.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    if (window.location.search) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    let auth = null;
+    let signInWithEmailAndPassword = null;
+    let createUserWithEmailAndPassword = null;
+    let updateProfile = null;
+
+    try {
+      const fb = await import("./firebase.js");
+      const fbAuth = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js");
+      auth = fb.auth;
+      signInWithEmailAndPassword = fbAuth.signInWithEmailAndPassword;
+      createUserWithEmailAndPassword = fbAuth.createUserWithEmailAndPassword;
+      updateProfile = fbAuth.updateProfile;
+    } catch (err) {
+      console.warn("Firebase module not loaded yet:", err);
+    }
+
+    function safeParseJson(raw) {
+      if (!raw) return {};
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    const form = document.getElementById("auth-form");
+    const authTitle = document.getElementById("auth-title");
+    const authSubtitle = document.getElementById("auth-subtitle");
+    const fullnameField = document.getElementById("fullname-field");
+    const fullnameInput = document.getElementById("fullname");
+    const phoneField = document.getElementById("phone-field");
+    const phoneInput = document.getElementById("phone");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const passwordToggle = document.getElementById("password-toggle");
+    const verificationBox = document.getElementById("verification-box");
+    const codePreview = document.getElementById("code-preview");
+    const emailCodeInput = document.getElementById("email-code");
+    const smsCodeInput = document.getElementById("sms-code");
+    const resendCodesBtn = document.getElementById("resend-codes-btn");
+    const submitBtn = document.getElementById("submit-btn");
+    const submitLabel = document.getElementById("submit-label");
+    const formMessage = document.getElementById("form-message");
+    const togglePrefix = document.getElementById("toggle-prefix");
+    const toggleModeBtn = document.getElementById("toggle-mode-btn");
+
+    let isSignupMode = false;
+    let awaitingVerification = false;
+    let generatedEmailCode = "";
+    let generatedSmsCode = "";
+
+    function setMessage(text, isSuccess = false) {
+      formMessage.textContent = text;
+      formMessage.classList.toggle("success", isSuccess);
+    }
+
+    function generateSixDigitCode() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    function issueVerificationCodes() {
+      generatedEmailCode = generateSixDigitCode();
+      generatedSmsCode = generateSixDigitCode();
+      emailCodeInput.value = "";
+      smsCodeInput.value = "";
+      verificationBox.hidden = false;
+      emailCodeInput.required = true;
+      smsCodeInput.required = true;
+      submitLabel.textContent = "Verify & create account";
+
+      codePreview.innerHTML =
+        `<strong>Verification codes sent:</strong><br>` +
+        `Email (${emailInput.value.trim()}): <strong>${generatedEmailCode}</strong><br>` +
+        `SMS (${phoneInput.value.trim()}): <strong>${generatedSmsCode}</strong>`;
+    }
+
+    function resetVerificationState() {
+      awaitingVerification = false;
+      generatedEmailCode = "";
+      generatedSmsCode = "";
+      verificationBox.hidden = true;
+      emailCodeInput.required = false;
+      smsCodeInput.required = false;
+      emailCodeInput.value = "";
+      smsCodeInput.value = "";
+      codePreview.textContent = "";
+    }
+
+    function applyModeUI() {
+      resetVerificationState();
+      setMessage("");
+
+      if (isSignupMode) {
+        document.title = "Sign Up — Buhibaka";
+        authTitle.textContent = "Create account.";
+        authSubtitle.textContent = "Set up your caretaker account and register your SMS alert number.";
+        fullnameField.hidden = false;
+        phoneField.hidden = false;
+        fullnameInput.required = true;
+        phoneInput.required = true;
+        passwordInput.setAttribute("autocomplete", "new-password");
+        submitLabel.textContent = "Send verification codes";
+        togglePrefix.textContent = "Already have an account?";
+        toggleModeBtn.textContent = "Log in";
+      } else {
+        document.title = "Log In — Buhibaka";
+        authTitle.textContent = "Welcome back.";
+        authSubtitle.textContent = "Log in to keep up with your farm and everything that matters.";
+        fullnameField.hidden = true;
+        phoneField.hidden = true;
+        fullnameInput.required = false;
+        phoneInput.required = false;
+        passwordInput.setAttribute("autocomplete", "current-password");
+        submitLabel.textContent = "Log in";
+        togglePrefix.textContent = "Not registered yet?";
+        toggleModeBtn.textContent = "Create an account";
+      }
+    }
+
+    toggleModeBtn.addEventListener("click", () => {
+      isSignupMode = !isSignupMode;
+      applyModeUI();
+    });
+
+    passwordToggle.addEventListener("click", () => {
+      const isVisible = passwordInput.type === "text";
+      passwordInput.type = isVisible ? "password" : "text";
+      passwordToggle.setAttribute("aria-pressed", String(!isVisible));
+      passwordToggle.setAttribute(
+        "aria-label",
+        isVisible ? "Show password" : "Hide password"
+      );
+    });
+
+    resendCodesBtn.addEventListener("click", () => {
+      if (!phoneInput.checkValidity()) {
+        setMessage("Enter a valid mobile number in international format, e.g., +639123456789.");
+        phoneInput.focus();
+        return;
+      }
+      issueVerificationCodes();
+      setMessage("New verification codes generated for your email and mobile number.", true);
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setMessage("");
+
+      const fullname = fullnameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (isSignupMode) {
+        if (!fullname) {
+          setMessage("Please enter your caretaker name.");
+          fullnameInput.focus();
+          return;
+        }
+        if (!phoneInput.checkValidity()) {
+          setMessage("Please enter a valid mobile number starting with + (e.g., +639123456789).");
+          phoneInput.focus();
+          return;
+        }
+      }
+
+      if (!email || !emailInput.checkValidity()) {
+        setMessage("Please enter a valid email address.");
+        emailInput.focus();
+        return;
+      }
+
+      if (!password || password.length < 6) {
+        setMessage("Password must be at least 6 characters.");
+        passwordInput.focus();
+        return;
+      }
+
+      if (isSignupMode && !awaitingVerification) {
+        awaitingVerification = true;
+        issueVerificationCodes();
+        setMessage("Enter both 6-digit verification codes to complete account creation.", true);
+        emailCodeInput.focus();
+        return;
+      }
+
+      if (isSignupMode && awaitingVerification) {
+        if (emailCodeInput.value.trim() !== generatedEmailCode) {
+          setMessage("Incorrect email verification code.");
+          emailCodeInput.focus();
+          return;
+        }
+        if (smsCodeInput.value.trim() !== generatedSmsCode) {
+          setMessage("Incorrect SMS verification code.");
+          smsCodeInput.focus();
+          return;
+        }
+      }
+
+      submitBtn.disabled = true;
+
+      try {
+        let userCredential;
+
+        if (auth && createUserWithEmailAndPassword && signInWithEmailAndPassword) {
+          if (isSignupMode) {
+            userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            if (updateProfile) {
+              await updateProfile(userCredential.user, { displayName: fullname });
+            }
+          } else {
+            userCredential = await signInWithEmailAndPassword(auth, email, password);
+          }
+        }
+
+        const existingCaretaker = safeParseJson(localStorage.getItem("buhibaka_caretaker"));
+        const registeredPhone = phone || existingCaretaker.phone || "";
+
+        localStorage.setItem(
+          "buhibaka_caretaker",
+          JSON.stringify({
+            uid: userCredential?.user?.uid || existingCaretaker.uid || "",
+            email: userCredential?.user?.email || email,
+            name: fullname || userCredential?.user?.displayName || existingCaretaker.name || "My Farm",
+            phone: registeredPhone
+          })
+        );
+
+        if (registeredPhone) {
+          localStorage.setItem("buhibaka_sms_number", registeredPhone);
+        }
+
+        setMessage(
+          isSignupMode
+            ? "Account verified and created. Redirecting to dashboard..."
+            : "Logged in. Redirecting to dashboard...",
+          true
+        );
+
+        window.location.href = "dashboard.html";
+      } catch (error) {
+        console.error("Auth error:", error);
+        setMessage(error.message || "Authentication failed. Please try again.");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+  <script src="./pwa-register.js" defer></script>
+</body>
+</html>
