@@ -1,4 +1,4 @@
-const CACHE_NAME = "buhibaka-shell-v2";
+const CACHE_NAME = "buhibaka-shell-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const APP_SHELL = [
   "./firebase.js",
   "./manifest.webmanifest",
   "./pwa-register.js",
+  "./animations.css",
   "./BUHIBAKALOGO.png",
   "./thumbnail_babycow.webp",
   "./icons/buhibaka-192.png",
