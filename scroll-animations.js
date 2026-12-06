@@ -12,6 +12,7 @@ if (
       ".settings-grid > *",
       ".alert-card",
       ".info-card",
+      ".main-inner button",
     ].join(","),
   );
 
@@ -28,8 +29,10 @@ if (
   );
 
   revealTargets.forEach((element, index) => {
-    element.classList.add("scroll-reveal");
-    element.style.setProperty("--reveal-delay", `${(index % 4) * 55}ms`);
+    element.classList.add(
+      element.matches("button") ? "scroll-reveal-button" : "scroll-reveal",
+    );
+    element.style.setProperty("--reveal-delay", `${(index % 5) * 100}ms`);
     observer.observe(element);
   });
 }
