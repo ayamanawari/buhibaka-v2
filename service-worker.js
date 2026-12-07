@@ -1,4 +1,4 @@
-const CACHE_NAME = "buhibaka-shell-v7";
+const CACHE_NAME = "buhibaka-shell-v8";
 const APP_SHELL = [
   "./",
   "./index.html",

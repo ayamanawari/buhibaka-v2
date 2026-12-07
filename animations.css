@@ -54,6 +54,71 @@ body.dark-mode .mobile-nav .mobile-logout-link {
   color: #f08e86;
 }
 
+.buhibaka-confirm-dialog {
+  width: min(360px, calc(100vw - 32px));
+  padding: 0;
+  color: #1f3026;
+  background: #fff;
+  border: 1px solid #e8ede6;
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(20, 45, 28, 0.24);
+}
+
+.buhibaka-confirm-dialog::backdrop {
+  background: rgba(15, 29, 19, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.buhibaka-confirm-content {
+  padding: 24px;
+}
+
+.buhibaka-confirm-content h2 {
+  margin: 0;
+  font: 700 18px/1.35 "Manrope", sans-serif;
+}
+
+.buhibaka-confirm-message {
+  margin: 8px 0 0;
+  color: #768279;
+  font-size: 14px;
+}
+
+.buhibaka-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.buhibaka-confirm-actions button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.buhibaka-confirm-no {
+  color: #295e42;
+  background: #e8f2e9;
+}
+
+.buhibaka-confirm-yes {
+  color: #fff;
+  background: #b54b42;
+}
+
+body.dark-mode .buhibaka-confirm-dialog {
+  color: #eef5ef;
+  background: #17221b;
+  border-color: #2a3c31;
+}
+
+body.dark-mode .buhibaka-confirm-message {
+  color: #b7c8bc;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
