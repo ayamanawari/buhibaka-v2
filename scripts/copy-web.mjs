@@ -16,7 +16,6 @@ const files = [
   "service-worker.js",
   "pwa-register.js",
   "animations.css",
-  "scroll-animations.js",
   "BUHIBAKALOGO.png",
   "thumbnail_babycow.webp",
   "icons/buhibaka-192.png",

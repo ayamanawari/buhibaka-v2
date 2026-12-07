@@ -1,4 +1,4 @@
-const CACHE_NAME = "buhibaka-shell-v6";
+const CACHE_NAME = "buhibaka-shell-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -11,7 +11,6 @@ const APP_SHELL = [
   "./manifest.webmanifest",
   "./pwa-register.js",
   "./animations.css",
-  "./scroll-animations.js",
   "./BUHIBAKALOGO.png",
   "./thumbnail_babycow.webp",
   "./icons/buhibaka-192.png",

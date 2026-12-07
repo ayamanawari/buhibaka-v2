@@ -1,75 +1,57 @@
 @keyframes buhibaka-rise-in {
   from {
-    opacity: 0;
-    transform: translateY(12px);
+    opacity: 0.92;
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-.main-inner > :nth-child(-n + 2),
-.page > .welcome-panel,
-.page > .login-panel {
-  animation: buhibaka-rise-in 850ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-.main-inner > :nth-child(2) {
-  animation-delay: 130ms;
-}
-
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 800ms ease var(--reveal-delay, 0ms),
-    transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
-}
-
-.scroll-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.scroll-reveal-button {
-  opacity: 0;
-  transition:
-    opacity 800ms ease var(--reveal-delay, 0ms),
-    transform 140ms ease;
-}
-
-.scroll-reveal-button.is-visible {
-  opacity: 1;
-}
-
-.card,
-.summary-card,
-.alert-card,
-.info-card,
-.guide-card,
-.intro-panel {
-  transition: transform 180ms ease, box-shadow 180ms ease;
+.main-inner,
+.page {
+  animation: buhibaka-rise-in 160ms ease-out both;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card,
+  .summary-card,
+  .alert-card,
+  .info-card,
+  .guide-card,
+  .intro-panel {
+    transition: box-shadow 150ms ease, border-color 150ms ease;
+  }
+
   .card:hover,
   .summary-card:hover,
   .alert-card:hover,
   .info-card:hover,
   .guide-card:hover,
   .intro-panel:hover {
-    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(35, 65, 43, 0.1);
   }
 }
 
 button {
-  transition: transform 140ms ease;
+  transition: transform 100ms ease, filter 100ms ease;
 }
 
 button:active {
-  transform: scale(0.98);
+  transform: scale(0.985);
+  filter: brightness(0.96);
+}
+
+.mobile-nav .mobile-link {
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.mobile-nav .mobile-logout-link {
+  color: #b54b42;
+}
+
+body.dark-mode .mobile-nav .mobile-logout-link {
+  color: #f08e86;
 }
 
 @media (prefers-reduced-motion: reduce) {
