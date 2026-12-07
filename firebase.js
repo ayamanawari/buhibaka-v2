@@ -3,14 +3,14 @@ import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebase
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDlJc9RKKgLO0gzxU_yQM3sP2kGjKDbN2M",
-  authDomain: "buhibaka-v2.firebaseapp.com",
-  databaseURL: "https://buhibaka-v2-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "buhibaka-v2",
-  storageBucket: "buhibaka-v2.firebasestorage.app",
-  messagingSenderId: "110917039521",
-  appId: "1:110917039521:web:79983f7c5f3e30779787e0",
-  measurementId: "G-ELDMDKW97Q"
+  apiKey: "AIzaSyAjZgA71XLeXV7zlPrs8PRoKx2rVk3w4j0",
+  authDomain: "buhibakaapps.firebaseapp.com",
+  databaseURL: "https://buhibakaapps-default-rtdb.firebaseio.com",
+  projectId: "buhibakaapps",
+  storageBucket: "buhibakaapps.firebasestorage.app",
+  messagingSenderId: "367273844175",
+  appId: "1:367273844175:web:9da9cca801d902029a86ba",
+  measurementId: "G-YK0X0V4CNK"
 };
 
 const app = initializeApp(firebaseConfig);
