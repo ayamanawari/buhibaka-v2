@@ -12,7 +12,6 @@ confirmationDialog.setAttribute("aria-labelledby", "buhibaka-confirm-title");
 confirmationDialog.innerHTML = `
   <div class="buhibaka-confirm-content">
     <h2 id="buhibaka-confirm-title"></h2>
-    <p class="buhibaka-confirm-message"></p>
     <div class="buhibaka-confirm-actions">
       <button class="buhibaka-confirm-no" type="button">No</button>
       <button class="buhibaka-confirm-yes" type="button">Yes</button>
@@ -21,9 +20,6 @@ confirmationDialog.innerHTML = `
 `;
 document.body.append(confirmationDialog);
 
-const confirmationMessage = confirmationDialog.querySelector(
-  ".buhibaka-confirm-message",
-);
 const confirmationNoButton = confirmationDialog.querySelector(
   ".buhibaka-confirm-no",
 );
@@ -37,7 +33,6 @@ function askForConfirmation(message, confirmLabel) {
   }
 
   confirmationDialog.querySelector("h2").textContent = message;
-  confirmationMessage.textContent = "";
   confirmationYesButton.textContent = confirmLabel;
 
   return new Promise((resolve) => {
@@ -62,7 +57,7 @@ window.confirmLogout = function (event) {
 
   askForConfirmation(
     "Are you sure you want to log out?",
-    "Yes, log out",
+    "Yes",
   ).then((confirmed) => {
     if (!confirmed) return;
     if (typeof window.handleLogout !== "function") {
@@ -87,7 +82,7 @@ if (isInstalledPwa) {
   window.addEventListener("popstate", () => {
     askForConfirmation(
       "Are you sure you want to exit Buhibaka?",
-      "Yes, exit",
+      "Yes",
     ).then((confirmed) => {
       if (!confirmed) {
         window.history.pushState(exitGuardState, "", currentUrl);
